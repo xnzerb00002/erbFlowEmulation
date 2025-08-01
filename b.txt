@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { MongoClient } from "mongodb";
+const uri = "mongodb://localhost:27017";
+var router = Router();
+
+/* GET users listing. */
+router.post('/add', function(req, res, next) {
+  const client = new MongoClient(uri);
+  try {
+    const database = client.db('db1');
+    await database.collection("col").updateMany(
+      {Subject:{$in:["English","Science"]}},
+      {$set: {Grade: "C-", XYZ:"xxxx"}, $inc:{ABC:10, DEF:13}}
+    )
+    res.send("grade changed");
+  } finally {
+    await client.close();
+  }
+});
+
+export default router;
